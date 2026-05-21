@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<!--
+  Rendered privacy policy for Mu Plate. SOURCE OF TRUTH is docs/privacy-policy.md
+  — edit the markdown, then re-render this file. Self-contained (no external
+  assets) so it can be dropped on any host: a public Pages repo, datastix.com.au,
+  etc. Linked from App Store Connect → App Information → Privacy Policy URL.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="index">
+<title>Mu Plate — Privacy Policy</title>
+<style>
+  :root { color-scheme: light dark; }
+  body {
+    font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    max-width: 720px; margin: 0 auto; padding: 2rem 1.25rem 4rem; color: #1c1c1e; background: #fff;
+  }
+  @media (prefers-color-scheme: dark) { body { color: #e5e5e7; background: #1c1c1e; } a { color: #6cb6ff; } }
+  h1 { font-size: 1.9rem; line-height: 1.2; margin: 0 0 .25rem; }
+  h2 { font-size: 1.3rem; margin: 2.25rem 0 .5rem; }
+  h3 { font-size: 1.05rem; margin: 1.5rem 0 .4rem; }
+  .meta { color: #6e6e73; font-size: .9rem; margin-bottom: 1.5rem; }
+  ul { padding-left: 1.25rem; }
+  li { margin: .35rem 0; }
+  code { font: .9em ui-monospace, SFMono-Regular, Menlo, monospace; background: rgba(127,127,127,.16); padding: .1em .35em; border-radius: 4px; }
+  a { color: #0066cc; }
+  table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: .95rem; }
+  th, td { border: 1px solid rgba(127,127,127,.35); padding: .5rem .6rem; text-align: left; vertical-align: top; }
+  th { background: rgba(127,127,127,.12); }
+</style>
+</head>
+<body>
+
+<h1>Mu Plate — Privacy Policy</h1>
+<p class="meta"><em>Last updated: 2026-05-21</em><br><em>Effective date: TBD (set when published)</em></p>
+
+<h2>TL;DR</h2>
+<ul>
+  <li>We don't track you across apps or websites. Ever.</li>
+  <li>Your meal photos are sent <strong>only</strong> to our private proxy → Google's Gemini API for calorie analysis. They aren't stored on our server beyond inference and aren't used to train any model by us.</li>
+  <li>Your food log lives <strong>on your device</strong>. We don't sync it to any cloud.</li>
+  <li>If you grant access, we read a few values from Apple Health (weight, height, biological sex, active energy) to compute your calorie target, and write back the weight you log. This data <strong>stays on your device</strong> — it is never sent to our proxy or any server.</li>
+  <li>We only know who you are if you choose to sign in with Apple. You can use Mu Plate fully without signing in.</li>
+  <li>You can delete everything at any time by signing out and uninstalling the app.</li>
+</ul>
+
+<h2>Who we are</h2>
+<p>Mu Plate is operated by Ke Zhu (datastix.com.au). For privacy questions: <a href="https://github.com/kezhu2008/calorie_counter_app/issues">open an issue</a> on the GitHub repository, or email the address listed on the support URL.</p>
+
+<h2>What data we collect, why, and where it goes</h2>
+
+<h3>Meal photos</h3>
+<ul>
+  <li><strong>What</strong>: When you tap the camera button and capture or pick a meal photo, the JPEG bytes are sent to our Vercel-hosted proxy.</li>
+  <li><strong>Where</strong>: Our proxy adds a Google Gemini API key (which never lives in the app) and forwards the photo to Google's Gemini Flash-Lite API. Google's <a href="https://ai.google.dev/gemini-api/terms">Generative AI Terms</a> apply to that hop.</li>
+  <li><strong>How long</strong>: Our proxy does not persist the image. Google's API processes the image to return a structured response and is governed by Google's terms above.</li>
+  <li><strong>Linked to you</strong>: Yes — to enforce the 5-scans-per-day limit, the proxy associates each request with your user identifier (Apple Sign-In <code>sub</code> if signed in, otherwise an anonymous device UUID stored only in your iPhone's Keychain).</li>
+</ul>
+
+<h3>Food log entries (calories, food names, timestamps)</h3>
+<ul>
+  <li><strong>What</strong>: Every meal you save (after editing the AI's estimate) lives as a <code>FoodEntry</code> row.</li>
+  <li><strong>Where</strong>: A SwiftData store on your device. Not transmitted to any server.</li>
+  <li><strong>How long</strong>: Until you delete the app or sign out. Sign-out clears the local store.</li>
+</ul>
+
+<h3>User identity (only if you Sign in with Apple)</h3>
+<ul>
+  <li><strong>What</strong>: Apple's stable user identifier (<code>sub</code>), and optionally email (real or hide-my-email relay) and name.</li>
+  <li><strong>Where</strong>: Stored in your iPhone's Keychain on-device; the user identifier is sent as a Bearer token to our proxy for quota enforcement.</li>
+  <li><strong>How long</strong>: Until you sign out (which deletes Keychain entries) or delete the app.</li>
+</ul>
+
+<h3>Anonymous device ID (when not signed in)</h3>
+<ul>
+  <li><strong>What</strong>: A random UUID generated on first launch.</li>
+  <li><strong>Where</strong>: iPhone Keychain only.</li>
+  <li><strong>Why</strong>: To enforce the 5-scans-per-day quota for unsigned users.</li>
+  <li><strong>How long</strong>: Until sign-out or app delete.</li>
+</ul>
+
+<h3>Settings (daily calorie goal, units, notifications toggle)</h3>
+<ul>
+  <li><strong>What</strong>: Your preferences.</li>
+  <li><strong>Where</strong>: <code>UserDefaults</code> on your device. Not transmitted.</li>
+</ul>
+
+<h3>Apple Health (HealthKit) — only if you grant access</h3>
+<ul>
+  <li><strong>What we read</strong>: body mass (weight), height, biological sex, and active energy.</li>
+  <li><strong>Why</strong>: to compute an accurate daily calorie target on your device.</li>
+  <li><strong>What we write</strong>: the weight you record inside Mu Plate is saved back to Apple Health so your progress stays in sync with your other apps.</li>
+  <li><strong>Where it goes</strong>: nowhere. HealthKit data is read and used <strong>entirely on your device</strong>. It is never sent to our proxy, to Google, or to any server, is never stored in iCloud by us, and is never used for advertising or data-mining.</li>
+  <li><strong>Control</strong>: access is optional and off until you grant it. You can revoke it anytime in iOS Settings → Privacy &amp; Security → Health → Mu Plate.</li>
+</ul>
+
+<h3>What we do NOT collect</h3>
+<ul>
+  <li>Location.</li>
+  <li>Contacts.</li>
+  <li>Apple Health data beyond the on-device reads/writes described above (none of it leaves your device).</li>
+  <li>Tracking identifiers (no IDFA, no third-party analytics SDKs, no Firebase, no advertising networks).</li>
+  <li>Crash logs (Apple's standard system crash reports are subject to Apple's own privacy policy; we don't operate any third-party crash service).</li>
+</ul>
+
+<h2>Third-party services</h2>
+<table>
+  <thead><tr><th>Service</th><th>Purpose</th><th>Provider</th></tr></thead>
+  <tbody>
+    <tr><td>Vercel</td><td>Hosts the recognizer proxy</td><td>Vercel Inc. (<a href="https://vercel.com/legal/privacy-policy">privacy</a>)</td></tr>
+    <tr><td>Vercel KV / Upstash</td><td>Per-user daily quota counter</td><td>Upstash (<a href="https://upstash.com/trust/privacy">privacy</a>)</td></tr>
+    <tr><td>Google Gemini API</td><td>Calorie estimation from photo</td><td>Google LLC (<a href="https://policies.google.com/privacy">privacy</a>, <a href="https://ai.google.dev/gemini-api/terms">Gen AI terms</a>)</td></tr>
+    <tr><td>Apple Sign in with Apple</td><td>Optional account creation</td><td>Apple Inc. (subject to Apple's privacy policy)</td></tr>
+  </tbody>
+</table>
+<p>We do not embed any analytics or advertising SDKs.</p>
+
+<h2>Your rights</h2>
+<ul>
+  <li><strong>Access</strong>: Your food log lives on your device. View, edit, or delete entries within the app.</li>
+  <li><strong>Sign out</strong>: Settings → Sign out clears your Apple identity, Keychain entries, and the device-local food log.</li>
+  <li><strong>Account deletion</strong>: If you signed in with Apple, you can revoke Mu Plate's access at any time via <a href="https://support.apple.com/en-us/HT210426">Apple ID Settings</a>. We don't store any data about you on our servers other than the per-user daily quota counter, which expires automatically at the next UTC midnight.</li>
+  <li><strong>Withdraw consent</strong>: Stop using the app and delete it. No data persists outside your device once you sign out.</li>
+</ul>
+
+<h2>Children's privacy</h2>
+<p>Mu Plate is not directed at children under 13. We don't knowingly collect data from children under 13. Apple's age requirements for App Store accounts apply.</p>
+
+<h2>Changes to this policy</h2>
+<p>If we materially change this policy, we'll publish an update at the URL where this policy is hosted and bump the "Last updated" date at the top.</p>
+
+<h2>Contact</h2>
+<p>Open an issue at <a href="https://github.com/kezhu2008/calorie_counter_app/issues">github.com/kezhu2008/calorie_counter_app/issues</a> or email the address listed on the App Store support URL.</p>
+
+</body>
+</html>
